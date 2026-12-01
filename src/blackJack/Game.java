@@ -7,7 +7,7 @@ private Deck deck;
 
 //first step is create deck with 52 cards from enums, and shuffle
 //add a few getters
-//plan out a round
+//plan out a round, this includes the onDraw method for cards
 //handle a bet
 //handle when we hit 21 or bust, a tie
 //add the store last
