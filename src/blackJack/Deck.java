@@ -1,9 +1,10 @@
 package blackJack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Deck {
-private List<Card> cards;
+private List<Card> cards = new ArrayList<>();
 
 
 /**
@@ -11,8 +12,7 @@ private List<Card> cards;
  * @param cards
  */
 public Deck(List<Card> cards) {
-	super();
-	this.cards = cards;
+	//TODO loop over suits and rank and create cards, set style, add to list; shuffle;
 }
 
 public void shuffle() {

@@ -12,4 +12,31 @@ public Card(CardStyle style) {
 	this.style = style;
 }
 
+public abstract int getValue();
+
+/**
+ * it defaults as nothing with standard cards but implements effects with custom cards
+ * @param game gives us access to the player, dealer, bets
+ */
+public void onDraw(Game game) {
+	//does nothing
+}
+
+/**
+ * returns the style of card
+ * @return the style
+ */
+public CardStyle getStyle() {
+	return style;
+}
+
+/**
+ * changes the style
+ * @param style the style to set
+ */
+public void setStyle(CardStyle style) {
+	this.style = style;
+}
+
+
 }
