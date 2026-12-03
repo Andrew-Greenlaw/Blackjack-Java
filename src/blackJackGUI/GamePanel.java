@@ -26,7 +26,7 @@ public class GamePanel extends JPanel
 	
 	private JLabel currBetLbl;
 	private JLabel betMultLbl;
-	private JLabel rndResultLbl;
+	private JLabel matchRsltLbl;
 
 	private JTextField betTxtField;
 	private JButton chngBetBtn;
@@ -196,11 +196,11 @@ public class GamePanel extends JPanel
 		//Use in logic for when a multiplier card is pulled: betMultLbl.setVisible(true);
 		betDisplayPanel.add(betMultLbl);
 		
-		rndResultLbl = new JLabel("Round Won! Natural Blackjack. Payout: 2.5x bet.");
-		rndResultLbl.setForeground(Color.WHITE);
-		rndResultLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
-		rndResultLbl.setHorizontalAlignment(SwingConstants.CENTER);
-		statusPanel.add(rndResultLbl);
+		matchRsltLbl = new JLabel("Round Won! Natural Blackjack. Payout: 2.5x bet.");
+		matchRsltLbl.setForeground(Color.WHITE);
+		matchRsltLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
+		matchRsltLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		statusPanel.add(matchRsltLbl);
 		
 		return statusPanel;
 	}
