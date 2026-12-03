@@ -5,7 +5,6 @@ private Player player;
 private Hand hand;
 private Deck deck;
 
-//first step is create deck with 52 cards from enums, and shuffle
 //add a few getters
 //plan out a round, this includes the onDraw method for cards
 //handle a bet

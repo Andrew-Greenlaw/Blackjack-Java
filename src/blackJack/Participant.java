@@ -1,5 +1,8 @@
 package blackJack;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Participant {
 private String name;
 private Hand hand;
@@ -9,11 +12,26 @@ private Hand hand;
  * @param name
  * @param hand
  */
-public Participant(String name, Hand hand) {
-	super();
-	this.name = name;
-	this.hand = hand;
+public Participant() {
+	this.name = "Player";
+	List<Card> defaultHand = new ArrayList<>();
+	this.hand = new Hand(defaultHand);
 }
+
+/**
+ * @return the name
+ */
+public String getName() {
+	return name;
+}
+
+/**
+ * @return the hand
+ */
+public Hand getHand() {
+	return hand;
+}
+
 public void Hit(Card c) {
 	//TODO create the hit method
 }

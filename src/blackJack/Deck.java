@@ -9,8 +9,7 @@ private CardStyle DEFAULT = new CardStyle("default",0,"Color.BLUE","default.img"
 
 
 /**
- * Initializes a Deck with the following fields
- * @param cards
+ * Initializes a Deck by creating a default deck of 52 cards for every suit and rank
  */
 public Deck() {
 	for(Suit s : Suit.values()) {
