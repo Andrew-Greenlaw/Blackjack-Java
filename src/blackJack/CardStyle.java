@@ -5,7 +5,6 @@ package blackJack;
 public class CardStyle implements StoreItem{
 	private final String name;
 	private final int price;
-	private final String frontColor;
 	private final String backImage;
 	
 	/**
@@ -16,11 +15,10 @@ public class CardStyle implements StoreItem{
 	 * @param frontColor
 	 * @param backImage
 	 */
-	public CardStyle(String name, int price, String frontColor, String backImage) {
+	public CardStyle(String name, int price, String backImage) {
 		super();
 		this.name = name;
 		this.price = price;
-		this.frontColor = frontColor;
 		this.backImage = backImage;
 	}
 	
@@ -38,13 +36,6 @@ public class CardStyle implements StoreItem{
 	@Override
 	public int getPrice() {
 		return price;
-	}
-
-	/**
-	 * @return the frontColor
-	 */
-	public String getFrontColor() {
-		return frontColor;
 	}
 
 	/**

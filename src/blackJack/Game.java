@@ -2,11 +2,10 @@ package blackJack;
 
 public class Game {
 	private Player player;
-	private Hand hand;
 	private Deck deck;
-	private Player dealer;
+	private Dealer dealer;
+	private int currentBet;
 
-//add a few getters
 //plan out a round, this includes the onDraw method for cards
 //handle a bet
 //handle when we hit 21 or bust, a tie
@@ -14,22 +13,61 @@ public class Game {
 
 	/**
 	 * @param player
-	 * @param hand
 	 * @param deck
 	 */
-	public Game(Player player, Hand hand, Deck deck) {
-		super();
+	public Game(Player player) {
 		this.player = player;
-		this.hand = hand;
-		this.deck = deck;
+		this.dealer = new Dealer();
+		this.deck = new Deck();
 	}
 
-	public void playRound() {
-		player.placeBet(0);// change with actual bet
-		player.Hit(deck.draw());
-		player.Hit(deck.draw());
-		dealer.Hit(deck.draw());
-		dealer.Hit(deck.draw());
+	/**
+	 * @return the player
+	 */
+	public Player getPlayer() {
+		return player;
+	}
+
+	/**
+	 * @return the deck
+	 */
+	public Deck getDeck() {
+		return deck;
+	}
+
+	/**
+	 * @return the dealer
+	 */
+	public Dealer getDealer() {
+		return dealer;
+	}
+
+	/**
+	 * @return the currentBet
+	 */
+	public int getCurrentBet() {
+		return currentBet;
+	}
+
+	public boolean playRound(int bet) {
+
+		if (!player.placeBet(bet)) {
+			return false;
+		}
+		currentBet = bet;
+
+		dealTo(player);
+		dealTo(dealer);
+		dealTo(player);
+		dealTo(dealer);
+		return true;
+	}
+	
+	public void dealTo(Participant p) {
+		Card card = deck.draw();
+		p.hit(card);
+		card.onDraw(this);
+		
 	}
 
 	public void settleBets() {

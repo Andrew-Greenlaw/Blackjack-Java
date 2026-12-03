@@ -38,7 +38,7 @@ public Hand getHand() {
 	return hand;
 }
 
-public void Hit(Card c) {
+public void hit(Card c) {
 	this.hand.addCard(c);
 }
 public int handValue() {
