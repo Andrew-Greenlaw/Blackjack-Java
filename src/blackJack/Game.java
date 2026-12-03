@@ -63,6 +63,23 @@ public class Game {
 		return true;
 	}
 	
+	public void playerHit() {
+		
+	}
+	
+	public void playerStand() {
+		
+	}
+	
+	public void dealerTurn() {
+		
+	}
+	
+	public void endRound() {
+		settleBets();
+	}
+	
+	
 	public void dealTo(Participant p) {
 		Card card = deck.draw();
 		p.hit(card);
