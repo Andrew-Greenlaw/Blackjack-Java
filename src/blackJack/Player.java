@@ -26,7 +26,7 @@ public Player(Wallet wallet, List<StoreItem> inventory, CardStyle activeStyle) {
  * @param amt
  */
 public void placeBet(int amt) {
-	//TODO implement bet;
+	this.wallet.withdraw(amt);
 }
 
 /**
