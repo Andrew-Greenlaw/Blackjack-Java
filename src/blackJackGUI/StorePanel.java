@@ -10,6 +10,11 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import java.awt.Component;
+import java.awt.Font;
 
 public class StorePanel extends JPanel
 {
@@ -26,9 +31,288 @@ public class StorePanel extends JPanel
 		
 		JPanel headerPanel = createHeaderPanel();
 		add(headerPanel, BorderLayout.NORTH);
-		setBackground(new Color(255, 255, 255));
+		
+		JPanel itemsPanel = createItemsPanel();
+		add(itemsPanel, BorderLayout.CENTER);
+	}
+	
+	private JPanel createItemsPanel()
+	{
+		JPanel itemsPanel = new JPanel();
+		itemsPanel.setLayout(new GridLayout(2, 3, 15, 15));
+		itemsPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
+		
+		JPanel whiteDeckPanel = createWhtDeckItemPnl();
+		itemsPanel.add(whiteDeckPanel);
+
+		JPanel blackDeckPanel = createBlkDeckItemPnl();
+		itemsPanel.add(blackDeckPanel);
+		
+		JPanel grnTableItemPnl = createGrnTableItemPnl();
+		itemsPanel.add(grnTableItemPnl);
+		
+		JPanel redTableItemPnl = createRedTableItemPnl();
+		itemsPanel.add(redTableItemPnl);
+		
+		JPanel dealerNameItemPnl = createDealerNameItemPnl();
+		itemsPanel.add(dealerNameItemPnl);
+		
+		JPanel multiplierCardItemPnl = createMultiplierCardItemPnl();
+		itemsPanel.add(multiplierCardItemPnl);
+		
+		return itemsPanel;
+	}
+
+	private JPanel createMultiplierCardItemPnl()
+	{
+		JPanel multiplierCardItemPnl = new JPanel();
+		multiplierCardItemPnl.setBackground(Color.GRAY);
+		multiplierCardItemPnl.setLayout(new BoxLayout(multiplierCardItemPnl, BoxLayout.Y_AXIS));
+		multiplierCardItemPnl.setBorder(new EmptyBorder(20, 20, 20, 20));
+		
+		JLabel nameLbl = new JLabel("Multiplier Card");
+		nameLbl.setFont(new Font("Tahoma", Font.BOLD, 20));
+		nameLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		nameLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		multiplierCardItemPnl.add(nameLbl);
+		multiplierCardItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel imgLbl = new JLabel("\"Preview Image\"");
+		imgLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		imgLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		multiplierCardItemPnl.add(imgLbl);
+		multiplierCardItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel priceLbl = new JLabel("$300");
+		priceLbl.setFont(new Font("Tahoma", Font.BOLD, 18));
+		priceLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		priceLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		multiplierCardItemPnl.add(priceLbl);
+		multiplierCardItemPnl.add(Box.createVerticalStrut(10));
+		
+		JButton purchaseBtn = new JButton("Purchase");
+		purchaseBtn.setBackground(Color.LIGHT_GRAY);
+		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		multiplierCardItemPnl.add(purchaseBtn);
+		purchaseBtn.setMaximumSize(
+			    new Dimension(Integer.MAX_VALUE, 40)
+			);
+		return multiplierCardItemPnl;
+	}
+
+	private JPanel createDealerNameItemPnl()
+	{
+		JPanel dealerNameItemPnl = new JPanel();
+		dealerNameItemPnl.setBackground(Color.GRAY);
+		dealerNameItemPnl.setLayout(new BoxLayout(dealerNameItemPnl, BoxLayout.Y_AXIS));
+		dealerNameItemPnl.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+		
+		JLabel nameLbl = new JLabel("Custom Dealer Name");
+		nameLbl.setFont(new Font("Tahoma", Font.BOLD, 20));
+		nameLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		nameLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		dealerNameItemPnl.add(nameLbl);
+		dealerNameItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel imgLbl = new JLabel("\"Preview Image\"");
+		imgLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		imgLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		dealerNameItemPnl.add(imgLbl);
+		dealerNameItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel priceLbl = new JLabel("$100");
+		priceLbl.setFont(new Font("Tahoma", Font.BOLD, 18));
+		priceLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		priceLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		dealerNameItemPnl.add(priceLbl);
+		dealerNameItemPnl.add(Box.createVerticalStrut(10));
+		
+		JButton purchaseBtn = new JButton("Purchase");
+		purchaseBtn.setBackground(Color.LIGHT_GRAY);
+		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		dealerNameItemPnl.add(purchaseBtn);
+		purchaseBtn.setMaximumSize(
+			    new Dimension(Integer.MAX_VALUE, 40)
+			);
+		return dealerNameItemPnl;
+	}
+
+	private JPanel createRedTableItemPnl()
+	{
+		JPanel redTableItemPnl = new JPanel();
+		redTableItemPnl.setBackground(Color.GRAY);
+		redTableItemPnl.setLayout(new BoxLayout(redTableItemPnl, BoxLayout.Y_AXIS));
+		redTableItemPnl.setBorder(new EmptyBorder(20, 20, 20, 20));
+		
+		JLabel nameLbl = new JLabel("Red Table");
+		nameLbl.setFont(new Font("Tahoma", Font.BOLD, 20));
+		nameLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		nameLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		redTableItemPnl.add(nameLbl);
+		redTableItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel imgLbl = new JLabel("\"Preview Image\"");
+		imgLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		imgLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		redTableItemPnl.add(imgLbl);
+		redTableItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel priceLbl = new JLabel("$200");
+		priceLbl.setFont(new Font("Tahoma", Font.BOLD, 18));
+		priceLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		priceLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		redTableItemPnl.add(priceLbl);
+		redTableItemPnl.add(Box.createVerticalStrut(10));
+		
+		JButton purchaseBtn = new JButton("Purchase");
+		purchaseBtn.setBackground(Color.LIGHT_GRAY);
+		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		redTableItemPnl.add(purchaseBtn);
+		purchaseBtn.setMaximumSize(
+			    new Dimension(Integer.MAX_VALUE, 40)
+			);
+		return redTableItemPnl;
+	}
+
+	private JPanel createGrnTableItemPnl()
+	{
+		JPanel grnTableItemPnl = new JPanel();
+		grnTableItemPnl.setBackground(Color.GRAY);
+		grnTableItemPnl.setLayout(new BoxLayout(grnTableItemPnl, BoxLayout.Y_AXIS));
+		grnTableItemPnl.setBorder(new EmptyBorder(20, 20, 20, 20));
+		
+		JLabel nameLbl = new JLabel("Green Table");
+		nameLbl.setFont(new Font("Tahoma", Font.BOLD, 20));
+		nameLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		nameLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		grnTableItemPnl.add(nameLbl);
+		grnTableItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel imgLbl = new JLabel("\"Preview Image\"");
+		imgLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		imgLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		grnTableItemPnl.add(imgLbl);
+		grnTableItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel priceLbl = new JLabel("Default");
+		priceLbl.setFont(new Font("Tahoma", Font.BOLD, 18));
+		priceLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		priceLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		grnTableItemPnl.add(priceLbl);
+		grnTableItemPnl.add(Box.createVerticalStrut(10));
+		
+		JButton purchaseBtn = new JButton("Equipped");
+		purchaseBtn.setBackground(new Color(60, 179, 113));
+		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		grnTableItemPnl.add(purchaseBtn);
+		purchaseBtn.setMaximumSize(
+			    new Dimension(Integer.MAX_VALUE, 40)
+			);
+		return grnTableItemPnl;
+	}
+
+	private JPanel createBlkDeckItemPnl()
+	{
+		JPanel blkDeckItemPnl = new JPanel();
+		blkDeckItemPnl.setBackground(Color.GRAY);
+		blkDeckItemPnl.setLayout(new BoxLayout(blkDeckItemPnl, BoxLayout.Y_AXIS));
+		blkDeckItemPnl.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+		JLabel nameLbl = new JLabel("Black Deck");
+		nameLbl.setFont(new Font("Tahoma", Font.BOLD, 20));
+		nameLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		nameLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		blkDeckItemPnl.add(nameLbl);
+		blkDeckItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel imgLbl = new JLabel("\"Preview Image\"");
+		imgLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		imgLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		blkDeckItemPnl.add(imgLbl);
+		blkDeckItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel priceLbl = new JLabel("$150");
+		priceLbl.setFont(new Font("Tahoma", Font.BOLD, 18));
+		priceLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		priceLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		blkDeckItemPnl.add(priceLbl);
+		blkDeckItemPnl.add(Box.createVerticalStrut(10));
+		
+		JButton purchaseBtn = new JButton("Purchase");
+		purchaseBtn.setBackground(Color.LIGHT_GRAY);
+		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		blkDeckItemPnl.add(purchaseBtn);
+		purchaseBtn.setMaximumSize(
+			    new Dimension(Integer.MAX_VALUE, 40)
+			);
+		return blkDeckItemPnl;
+	}
+
+	private JPanel createWhtDeckItemPnl()
+	{
+		JPanel whtDeckItemPnl = new JPanel();
+		whtDeckItemPnl.setBackground(Color.GRAY);
+		whtDeckItemPnl.setLayout(new BoxLayout(whtDeckItemPnl, BoxLayout.Y_AXIS));
+		whtDeckItemPnl.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+		JLabel nameLbl = new JLabel("White Deck");
+		nameLbl.setFont(new Font("Tahoma", Font.BOLD, 20));
+		nameLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		nameLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		whtDeckItemPnl.add(nameLbl);
+		whtDeckItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel imgLbl = new JLabel("\"Preview Image\"");
+		imgLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		imgLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		whtDeckItemPnl.add(imgLbl);
+		whtDeckItemPnl.add(Box.createVerticalStrut(10));
+		
+		JLabel priceLbl = new JLabel("Default");
+		priceLbl.setFont(new Font("Tahoma", Font.BOLD, 18));
+		priceLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		priceLbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		whtDeckItemPnl.add(priceLbl);
+		whtDeckItemPnl.add(Box.createVerticalStrut(10));
+		
+		JButton purchaseBtn = new JButton("Equipped");
+		purchaseBtn.setBackground(new Color(60, 179, 113));
+		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		whtDeckItemPnl.add(purchaseBtn);
+		purchaseBtn.setMaximumSize(
+			    new Dimension(Integer.MAX_VALUE, 40)
+			);
+		return whtDeckItemPnl;
+	}
+	
+	private JPanel createHeaderPanel()
+	{
+		JPanel headerPanel = new JPanel();
+		headerPanel.setBorder(new EmptyBorder(10, 20, 10, 20));
+		headerPanel.setBackground(Color.DARK_GRAY);
+		headerPanel.setLayout(new BorderLayout(0, 0));
+		headerPanel.setPreferredSize(new Dimension(0, 60));
+		
+		JLabel balanceLbl = new JLabel("Balance: $0");
+		balanceLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
+		balanceLbl.setForeground(Color.WHITE);
+		headerPanel.add(balanceLbl, BorderLayout.WEST);
+		
+		JLabel titleLbl = new JLabel("STORE");
+		titleLbl.setFont(new Font("Tahoma", Font.BOLD, 26));
+		titleLbl.setForeground(Color.WHITE);
+		titleLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		headerPanel.add(titleLbl, BorderLayout.CENTER);
 		
 		JButton backBtn = new JButton("BACK");
+		backBtn.setFont(new Font("Tahoma", Font.BOLD, 13));
 		backBtn.setBackground(Color.WHITE);
 		backBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -36,45 +320,6 @@ public class StorePanel extends JPanel
 			}
 		});
 		headerPanel.add(backBtn, BorderLayout.EAST);
-		
-		JPanel itemsPanel = new JPanel();
-		itemsPanel.setLayout(new GridLayout(2, 3, 0, 0));
-		add(itemsPanel, BorderLayout.CENTER);
-		
-		JPanel whiteDeckPanel = new JPanel();
-		itemsPanel.add(whiteDeckPanel);
-		
-		JPanel blackDeckPanel = new JPanel();
-		itemsPanel.add(blackDeckPanel);
-		
-		JPanel greenTablePanel = new JPanel();
-		itemsPanel.add(greenTablePanel);
-		
-		JPanel redTablePanel = new JPanel();
-		itemsPanel.add(redTablePanel);
-		
-		JPanel dealerNamePanel = new JPanel();
-		itemsPanel.add(dealerNamePanel);
-		
-		JPanel multiplierCardPanel = new JPanel();
-		itemsPanel.add(multiplierCardPanel);
-		
-	}
-	private JPanel createHeaderPanel()
-	{
-		JPanel headerPanel = new JPanel();
-		headerPanel.setBackground(Color.DARK_GRAY);
-		headerPanel.setLayout(new BorderLayout(0, 0));
-		headerPanel.setPreferredSize(new Dimension(0, 60));
-		
-		JLabel balanceLbl = new JLabel("Balance");
-		balanceLbl.setForeground(Color.WHITE);
-		headerPanel.add(balanceLbl, BorderLayout.WEST);
-		
-		JLabel titleLbl = new JLabel("STORE");
-		titleLbl.setForeground(Color.WHITE);
-		titleLbl.setHorizontalAlignment(SwingConstants.CENTER);
-		headerPanel.add(titleLbl, BorderLayout.CENTER);
 		
 		return headerPanel;
 	}
