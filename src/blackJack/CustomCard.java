@@ -24,6 +24,5 @@ public abstract class CustomCard extends Card {
     public void onDraw(Game game) {
         applyEffect(game);
     }
-	
 	public abstract void applyEffect(Game game);
 }

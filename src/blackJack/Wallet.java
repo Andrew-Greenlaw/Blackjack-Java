@@ -16,11 +16,24 @@ public void deposit(int amt) {
 	this.balance += amt;
 }
 
+//calls a check to see weather you can withdraw then minus the balance with amount and return true if completed
 public boolean withdraw(int amt) {
-	return false; //TODO  calls a check to see weather you can withdraw then minus the balance with amount and return true if completed
+	if(canAfford(amt))
+	{
+		this.balance -= amt;
+		return true;
+	}
+	else return false;
+	
 }
 
+//implement check if you can afford the amount given return true when done
 public boolean canAfford(int amt) {
-	return false; //TODO implement check if you can afford the amount given return true when done
+
+	if(this.balance >= amt)
+	{
+		return true;
+	}
+	else return false;
 }
 }

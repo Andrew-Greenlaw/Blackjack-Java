@@ -1,26 +1,42 @@
 package blackJack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Deck {
 private List<Card> cards = new ArrayList<>();
+private CardStyle DEFAULT = new CardStyle("default",0,"Color.BLUE","default.img");
 
 
 /**
- * Initializes a Deck with the following fields
- * @param cards
+ * Initializes a Deck by creating a default deck of 52 cards for every suit and rank
  */
-public Deck(List<Card> cards) {
-	//TODO loop over suits and rank and create cards, set style, add to list; shuffle;
+public Deck() {
+	for(Suit s : Suit.values()) {
+		for(Rank r : Rank.values()) {
+			Card card = new StandardCard(DEFAULT,r,s);
+			cards.add(card);
+		}
+	}
+	shuffle();
 }
 
 public void shuffle() {
-	//TODO shuffle the cards in the deck
+	Collections.shuffle(cards);
 }
 
 public int getValue() {
-	return 0; //TODO get value of cards from deck
+	int value = 0;
+	for(Card card:cards)
+	{
+		value += card.getValue();
+	}
+	return value;
+}
+public Card draw()
+{
+	return this.cards.remove(0);
 }
 
 

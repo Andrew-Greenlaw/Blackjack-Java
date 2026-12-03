@@ -15,10 +15,15 @@ public Hand(List<Card> cards) {
 }
 
 public void addCard(Card c) {
-	//TODO add a card to your hand
+	this.cards.add(c);
 }
 
 public int getValue() {
-	return value; // TODO get the value of entire hand by adding list of cards
+	int value = 0;
+	for(Card card: this.cards)
+	{
+		value += card.getValue();
+	}
+	return value;
 }
 }
