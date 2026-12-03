@@ -89,25 +89,26 @@ public class GamePanel extends JPanel
 		betInputPanel.add(betTxtField);
 		
 		chngBetBtn = new JButton("Change Bet");
-		chngBetBtn.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		chngBetBtn.setPreferredSize(new Dimension(110, 40));
+		chngBetBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		chngBetBtn.setPreferredSize(new Dimension(130, 40));
 		//Use in logic for disabling during a round: chngBetBtn.setEnabled(false);
 		betInputPanel.add(chngBetBtn);
 		
+		
 		dealBtn = new JButton("Deal");
-		dealBtn.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		dealBtn.setPreferredSize(new Dimension(110, 40));
+		dealBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		dealBtn.setPreferredSize(new Dimension(100, 40));
 		//Use in logic for disabling during a round: dealBtn.setEnabled(false);
 		controlsPanel.add(dealBtn);
 		
 		hitBtn = new JButton("Hit");
-		hitBtn.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		hitBtn.setPreferredSize(new Dimension(110, 40));
+		hitBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		hitBtn.setPreferredSize(new Dimension(100, 40));
 		controlsPanel.add(hitBtn);
 		
 		standBtn = new JButton("Stand");
-		standBtn.setFont(new Font("Tahoma", Font.PLAIN, 13));
-		standBtn.setPreferredSize(new Dimension(110, 40));
+		standBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		standBtn.setPreferredSize(new Dimension(100, 40));
 		controlsPanel.add(standBtn);
 		
 		return controlsPanel;
@@ -233,6 +234,7 @@ public class GamePanel extends JPanel
 		headerPanel.setLayout(new BorderLayout(0, 0));
 		
 		JButton storeBtn = new JButton("STORE");
+		storeBtn.setFont(new Font("Tahoma", Font.BOLD, 14));
 		storeBtn.setHorizontalAlignment(SwingConstants.RIGHT);
 		storeBtn.setBackground(new Color(255, 255, 255));
 		storeBtn.addActionListener(new ActionListener() {
@@ -243,7 +245,7 @@ public class GamePanel extends JPanel
 		headerPanel.add(storeBtn, BorderLayout.EAST);
 		
 		balanceLbl = new JLabel("Balance: $0");
-		balanceLbl.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		balanceLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
 		balanceLbl.setForeground(Color.WHITE);
 		headerPanel.add(balanceLbl, BorderLayout.WEST);
 		return headerPanel;
