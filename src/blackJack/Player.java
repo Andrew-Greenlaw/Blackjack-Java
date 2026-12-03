@@ -17,7 +17,7 @@ public class Player extends Participant {
 	 */
 
 	public Player() {
-		super();
+		super("Player");
 		this.wallet = new Wallet(10000);
 		this.inventory = new ArrayList<>();
 		this.activeStyle = new CardStyle("default", 0, "Color.BLUE", "default.img");
@@ -31,7 +31,9 @@ public class Player extends Participant {
 	 */
 	public void placeBet(int amt) {
 		//TODO check to make sure you have enough money in wallet
+		//TODO make sure its a valid number
 		this.wallet.withdraw(amt);
+		//TODO actually place a bet
 	}
 
 	/**

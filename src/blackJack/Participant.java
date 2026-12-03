@@ -12,10 +12,9 @@ private Hand hand;
  * @param name
  * @param hand
  */
-public Participant() {
-	this.name = "Player";
-	List<Card> defaultHand = new ArrayList<>();
-	this.hand = new Hand(defaultHand);
+public Participant(String name) {
+	this.name = name;
+	this.hand = new Hand(new ArrayList<>());
 }
 
 /**
@@ -23,6 +22,13 @@ public Participant() {
  */
 public String getName() {
 	return name;
+}
+
+/**
+ * sets a new name
+ */
+public void setName(String name) {
+	this.name = name;
 }
 
 /**
@@ -48,5 +54,4 @@ public int handValue() {
 public String toString() {
 	return String.format("%s %s",name,hand);
 }
-
 }
