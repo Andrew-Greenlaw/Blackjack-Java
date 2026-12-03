@@ -33,10 +33,10 @@ public Hand getHand() {
 }
 
 public void Hit(Card c) {
-	//TODO create the hit method
+	this.hand.addCard(c);
 }
 public int handValue() {
-	return 0; //TODO create the handValue method
+	return this.hand.getValue();
 }
 
 /**

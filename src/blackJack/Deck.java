@@ -1,6 +1,7 @@
 package blackJack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Deck {
@@ -22,11 +23,16 @@ public Deck() {
 }
 
 public void shuffle() {
-	//TODO shuffle the cards in the deck
+	Collections.shuffle(cards);
 }
 
 public int getValue() {
-	return 0; //TODO get value of cards from deck
+	int value = 0;
+	for(Card card:cards)
+	{
+		value += card.getValue();
+	}
+	return value;
 }
 
 

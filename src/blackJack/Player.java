@@ -29,7 +29,7 @@ public Player() {
  * @param amt
  */
 public void placeBet(int amt) {
-	//TODO implement bet;
+	this.wallet.withdraw(amt);
 }
 /**
  * buys something from the store
