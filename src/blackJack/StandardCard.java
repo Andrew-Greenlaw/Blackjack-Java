@@ -11,7 +11,7 @@ public class StandardCard extends Card {
 	 * @param rank
 	 * @param suit
 	 */
-	public StandardCard(CardStyle style, Rank rank, Suit suit) {
+	public StandardCard(CardStyle style,Rank rank, Suit suit) {
 		super(style);
 		this.rank = rank;
 		this.suit = suit;

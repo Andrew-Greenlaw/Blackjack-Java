@@ -5,14 +5,21 @@ import java.util.List;
 
 public class Deck {
 private List<Card> cards = new ArrayList<>();
+private CardStyle DEFAULT = new CardStyle("default",0,"Color.BLUE","default.img");
 
 
 /**
  * Initializes a Deck with the following fields
  * @param cards
  */
-public Deck(List<Card> cards) {
-	//TODO loop over suits and rank and create cards, set style, add to list; shuffle;
+public Deck() {
+	for(Suit s : Suit.values()) {
+		for(Rank r : Rank.values()) {
+			Card card = new StandardCard(DEFAULT,r,s);
+			cards.add(card);
+		}
+	}
+	shuffle();
 }
 
 public void shuffle() {

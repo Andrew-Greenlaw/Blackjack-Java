@@ -1,5 +1,7 @@
 package blackJack;
-
+/**
+ * implements a cardStyle for a card with a name price fontColor and backImage
+ */
 public class CardStyle implements StoreItem{
 	private final String name;
 	private final int price;
