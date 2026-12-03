@@ -34,6 +34,10 @@ public int getValue() {
 	}
 	return value;
 }
+public Card draw()
+{
+	return this.cards.remove(0);
+}
 
 
 }

@@ -24,7 +24,7 @@ public Game(Player player, Hand hand, Deck deck) {
 }
 
 public void playRound() {
-	while()
+	player.Hit(deck.draw());
 	
 }
 
