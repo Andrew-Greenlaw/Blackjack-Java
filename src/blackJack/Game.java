@@ -4,6 +4,7 @@ public class Game {
 private Player player;
 private Hand hand;
 private Deck deck;
+private Player dealer;
 
 //add a few getters
 //plan out a round, this includes the onDraw method for cards
@@ -24,7 +25,12 @@ public Game(Player player, Hand hand, Deck deck) {
 }
 
 public void playRound() {
+	player.placeBet(0);//change with actual bet
 	player.Hit(deck.draw());
+	player.Hit(deck.draw());
+	dealer.Hit(deck.draw());
+	dealer.Hit(deck.draw());
+	
 	
 }
 
