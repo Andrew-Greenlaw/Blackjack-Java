@@ -1,8 +1,9 @@
 package blackJack;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class Player {
+public class Player extends Participant {
 private Wallet wallet;
 private List<StoreItem> inventory;
 private CardStyle activeStyle;
@@ -14,11 +15,13 @@ private CardStyle activeStyle;
  * @param activeStyle
  */
 
-public Player(Wallet wallet, List<StoreItem> inventory, CardStyle activeStyle) {
+public Player() {
 	super();
-	this.wallet = wallet;
-	this.inventory = inventory;
-	this.activeStyle = activeStyle;
+	this.wallet = new Wallet(10000);
+	List<StoreItem> emptyInventory = new ArrayList<>();
+	this.inventory = emptyInventory;
+	CardStyle DEFAULT = new CardStyle("default",0,"Color.BLUE","default.img");
+	this.activeStyle = DEFAULT;
 }
 
 /**
@@ -28,7 +31,6 @@ public Player(Wallet wallet, List<StoreItem> inventory, CardStyle activeStyle) {
 public void placeBet(int amt) {
 	this.wallet.withdraw(amt);
 }
-
 /**
  * buys something from the store
  * @return true you can buy and false you can't buy
