@@ -9,8 +9,6 @@ public class Game {
 	private int currentBet;
 	private boolean roundActive;
 
-//handle a bet
-//handle when we hit 21 or bust, a tie
 //add the store last
 
 	/**

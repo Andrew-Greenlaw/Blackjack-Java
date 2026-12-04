@@ -44,9 +44,23 @@ public class CardStyle implements StoreItem{
 		return folder;
 	}
 	
+	/**
+	 * Returns the resource path of the image for a card in this style.
+	 *
+	 * @param card the card to draw
+	 * @return a path to the image
+	 */
 	public String getImagePath(Card card) {
-		return "" + folder + "/" + card.getImageName() + ".png";
-		
+	    return "/cards/" + folder + "/" + card.getImageName() + ".png";
+	}
+
+	/**
+	 * Returns the resource path of the card back, also used as the store preview.
+	 *
+	 * @return a path to back image
+	 */
+	public String getBackImagePath() {
+	    return "/cards/" + folder + "/back.png";
 	}
 	
 	/**
