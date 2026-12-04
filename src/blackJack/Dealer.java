@@ -10,5 +10,6 @@ public class Dealer extends Participant {
 		super("Dealer");
 		this.activeStyle = new CardStyle("default", 0, "default.img");
 	}
+	
 
 }
