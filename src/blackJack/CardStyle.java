@@ -5,21 +5,20 @@ package blackJack;
 public class CardStyle implements StoreItem{
 	private final String name;
 	private final int price;
-	private final String backImage;
+	private final String folder;
 	
 	/**
 	 * Creates a card style
 	 * 
 	 * @param name
 	 * @param price
-	 * @param frontColor
 	 * @param backImage
 	 */
-	public CardStyle(String name, int price, String backImage) {
+	public CardStyle(String name, int price, String folder) {
 		super();
 		this.name = name;
 		this.price = price;
-		this.backImage = backImage;
+		this.folder = folder;
 	}
 	
 	/**
@@ -41,9 +40,27 @@ public class CardStyle implements StoreItem{
 	/**
 	 * @return the backImage
 	 */
-	public String getBackImage() {
-		return backImage;
+	public String getFolder() {
+		return folder;
 	}
+	
+	public String getImagePath(Card card) {
+		return "" + folder + "/" + card.getImageName() + ".png";
+		
+	}
+	
+	/**
+     * Equips this style for the player, and re styles the deck so every
+     * card uses it.
+     *
+     * @param p the player equipping the style
+     * @param g the current game
+     */
+	@Override
+    public void apply(Player p, Game g) {
+        p.setActiveStyle(this);
+        g.getDeck().applyStyle(this);
+    }
 	
 	
 

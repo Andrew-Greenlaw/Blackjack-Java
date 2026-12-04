@@ -37,5 +37,15 @@ public class Deck {
 	public Card draw() {
 		return this.cards.remove(0);
 	}
+	
+	
+	public void applyStyle(CardStyle cardStyle) {
+		for(Card c : cards) {
+			c.setStyle(cardStyle);
+		}
+		
+	}
+	
+	
 
 }

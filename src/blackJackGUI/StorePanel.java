@@ -312,7 +312,7 @@ public class StorePanel extends JPanel
 		headerPanel.add(titleLbl, BorderLayout.CENTER);
 		
 		JButton backBtn = new JButton("BACK");
-		backBtn.setFont(new Font("Tahoma", Font.BOLD, 13));
+		backBtn.setFont(new Font("Tahoma", Font.BOLD, 14));
 		backBtn.setBackground(Color.WHITE);
 		backBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

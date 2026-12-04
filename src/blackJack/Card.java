@@ -38,5 +38,11 @@ public void setStyle(CardStyle style) {
 	this.style = style;
 }
 
+/**
+ * Returns the base file name of this card's image, without the extension.
+ *
+ * @return a name such as "ACE_HEARTS" or "WILD"
+ */
+public abstract String getImageName();
 
 }
