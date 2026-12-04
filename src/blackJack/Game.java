@@ -51,7 +51,7 @@ public class Game {
 	public int getCurrentBet() {
 		return currentBet;
 	}
-	
+
 	/**
 	 * initial game setup and check for natural blackjack
 	 * @param bet
@@ -59,10 +59,12 @@ public class Game {
 	 */
 	public boolean playRound(int bet) {
 
-		if (!player.placeBet(bet)) {
+		if (roundActive || !player.placeBet(bet)) {
 			return false;
 		}
 		currentBet = bet;
+		player.getHand().clear();
+		dealer.getHand().clear();
 
 		dealTo(player);
 		dealTo(dealer);
@@ -74,6 +76,9 @@ public class Game {
 			playerStand();
 		}
 		roundActive = true;
+		if (isNaturalBlackjack()) {
+			playerStand();
+		}
 		return true;
 	}
 	
@@ -81,13 +86,13 @@ public class Game {
 	 * deals to the player and ends the round if they bust
 	 */
 	public void playerHit() {
-		if(!roundActive) return;
+		if (!roundActive)
+			return;
 		dealTo(player);
-		if(isBust(player))
-		{
+		if (isBust(player)) {
 			endRound();
 		}
-		
+
 	}
 	
 	/**
@@ -106,13 +111,12 @@ public class Game {
 		while(dealer.getHand().getValue() <= 17)
 		{
 			dealTo(dealer);
-			if(isBust(dealer))
-			{
+			if (isBust(dealer)) {
 				endRound();
 			}
 		}
 		endRound();
-		
+
 	}
 	
 	/**
@@ -131,7 +135,7 @@ public class Game {
 		Card card = deck.draw();
 		p.hit(card);
 		card.onDraw(this);
-		
+
 	}
 
 	/**
@@ -173,13 +177,12 @@ public class Game {
 	 * @return true or false
 	 */
 	public boolean isBlackjack() {
-		if((player.getHand().getValue() == 21))
-		{
+		if ((player.getHand().getValue() == 21)) {
 			return true;
-		}
-		else return false;
+		} else
+			return false;
 	}
-	
+
 	/**
 	 * checks if a participant had busted
 	 * @param p
@@ -188,13 +191,11 @@ public class Game {
 	public boolean isBust(Participant p)
 	{
 		if(p.getHand().getValue() > 21)
-
 		{
 			return true;
-		}
-		else return false;
+		} else
+			return false;
 	}
-	
 	/**
 	 * checks if the player and dealer tie
 	 * @return true or false
@@ -204,8 +205,8 @@ public class Game {
 		if(player.getHand().getValue() == dealer.getHand().getValue())
 		{
 			return true;
-		}
-		else return false;
+		} else
+			return false;
 	}
 	
 	/**
@@ -215,10 +216,9 @@ public class Game {
 	public boolean isNaturalBlackjack()
 	{
 		ArrayList<Card> length = new ArrayList<>(player.getHand().getCards());
-		if((length.size() == 2) && isBlackjack())
-		{
+		if ((length.size() == 2) && isBlackjack()) {
 			return true;
-		}
-		else return false;
+		} else
+			return false;
 	}
 }
