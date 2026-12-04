@@ -53,7 +53,7 @@ public class Game {
 	}
 	
 	/**
-	 * 
+	 * initial game setup and check for natural blackjack
 	 * @param bet
 	 * @return boolean
 	 */
@@ -77,6 +77,9 @@ public class Game {
 		return true;
 	}
 	
+	/**
+	 * deals to the player and ends the round if they bust
+	 */
 	public void playerHit() {
 		if(!roundActive) return;
 		dealTo(player);
@@ -87,13 +90,17 @@ public class Game {
 		
 	}
 	
+	/**
+	 * passes the turn to the dealer
+	 */
 	public void playerStand() {
 		if(!roundActive)return;
-			dealerTurn();
-		
-		
+			dealerTurn();	
 	}
 	
+	/**
+	 * deals cards to the dealer while it isn't over 17
+	 */
 	public void dealerTurn() {
 		
 		while(dealer.getHand().getValue() <= 17)
@@ -108,12 +115,18 @@ public class Game {
 		
 	}
 	
+	/**
+	 * ends the round
+	 */
 	public void endRound() {
 		settleBets();
 		roundActive = false;
 	}
 	
-	
+	/**
+	 * deals a card to the participants hand and triggers card effects
+	 * @param p
+	 */
 	public void dealTo(Participant p) {
 		Card card = deck.draw();
 		p.hit(card);
@@ -121,6 +134,9 @@ public class Game {
 		
 	}
 
+	/**
+	 * checks if the player has won or not and calls payout if they have
+	 */
 	public void settleBets() {
 		if(isBust(player) || (player.getHand().getValue() < dealer.getHand().getValue() && !isBust(dealer)))
 		{
@@ -129,7 +145,10 @@ public class Game {
 		else payout();
 
 	}
-
+	
+	/**
+	 * checks how the player has won and deposits into their wallet a multiple of the current bet
+	 */
 	private void payout() {
 		if(isNaturalBlackjack())
 		{
@@ -149,6 +168,10 @@ public class Game {
 		}
 	}
 	
+	/**
+	 * checks if the player has a blackjack
+	 * @return true or false
+	 */
 	public boolean isBlackjack() {
 		if((player.getHand().getValue() == 21))
 		{
@@ -156,7 +179,12 @@ public class Game {
 		}
 		else return false;
 	}
-
+	
+	/**
+	 * checks if a participant had busted
+	 * @param p
+	 * @return true or false
+	 */
 	public boolean isBust(Participant p)
 	{
 		if(p.getHand().getValue() > 21)
@@ -167,7 +195,10 @@ public class Game {
 		else return false;
 	}
 	
-
+	/**
+	 * checks if the player and dealer tie
+	 * @return true or false
+	 */
 	public boolean isTie()
 	{
 		if(player.getHand().getValue() == dealer.getHand().getValue())
@@ -177,6 +208,10 @@ public class Game {
 		else return false;
 	}
 	
+	/**
+	 * checks if the player has a natural blackjack
+	 * @return true if yes false if no
+	 */
 	public boolean isNaturalBlackjack()
 	{
 		ArrayList<Card> length = new ArrayList<>(player.getHand().getCards());
