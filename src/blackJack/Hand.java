@@ -1,6 +1,9 @@
 package blackJack;
 
+import java.util.Collections;
 import java.util.List;
+
+import javax.swing.event.ListSelectionEvent;
 
 public class Hand {
 private List<Card> cards;
@@ -29,5 +32,9 @@ public int getValue() {
 
 public List<Card> getCards() {
 	return cards;
+}
+
+public void clear() {
+	cards.clear();
 }
 }
