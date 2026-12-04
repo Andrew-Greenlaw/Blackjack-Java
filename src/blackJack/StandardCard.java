@@ -22,10 +22,14 @@ public class StandardCard extends Card {
 		return this.rank.getValue();
 	}
 
+	/**
+	 * Returns the base file name of this card's image.
+	 *
+	 * @return a name of card for file
+	 */
 	@Override
 	public String getImageName() {
-		// TODO Auto-generated method stub
-		return null;
+	    return suit.name().toLowerCase() + "_" + rank.getImageName();
 	}
 
 	/**
