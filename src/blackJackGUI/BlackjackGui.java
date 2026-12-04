@@ -7,6 +7,9 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import blackJack.Game;
+import blackJack.Player;
+
 public class BlackjackGui extends JFrame
 {
 
@@ -15,6 +18,7 @@ public class BlackjackGui extends JFrame
 	private CardLayout cardLayout;
 	private GamePanel gamePanel;
 	private StorePanel storePanel;
+	private Game game;
 
 	/**
 	 * Launch the application.
@@ -56,11 +60,18 @@ public class BlackjackGui extends JFrame
 		cardLayout = new CardLayout();
 		contentPane.setLayout(cardLayout);
 		
+		game = new Game(new Player());
+		
 		gamePanel = new GamePanel(this);
 		storePanel = new StorePanel(this);
 		
 		contentPane.add(gamePanel, "GAME");
 		contentPane.add(storePanel, "STORE");
+	}
+	
+	public Game getGame()
+	{
+		return game;
 	}
 	
 	public void showScreen(String screenName)

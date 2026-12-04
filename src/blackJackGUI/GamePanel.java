@@ -6,6 +6,7 @@ import java.awt.BorderLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -17,6 +18,11 @@ import javax.swing.JLabel;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import javax.swing.border.EmptyBorder;
+
+import blackJack.Card;
+import blackJack.CardStyle;
+import blackJack.Game;
+
 import javax.swing.JTextField;
 import java.awt.GridLayout;
 import java.awt.Image;
@@ -67,6 +73,30 @@ public class GamePanel extends JPanel
 		add(controlsPanel, BorderLayout.SOUTH);
 	}
 
+	private void updateHands()
+	{
+		Game game = gui.getGame();
+		CardStyle style = game.getPlayer().getActiveStyle();
+		List<Card> dCards = game.getPlayer().getHand().getCards();
+		List<Card> plCards = game.getDealer().getHand().getCards();
+		
+		renderHand(dealerHandPanel, dCards, style);
+		renderHand(playerHandPanel, plCards, style);
+	}
+	
+	private void renderHand(JPanel panel, List<Card> cards, CardStyle style)
+	{
+		panel.removeAll();
+		
+		for (Card c : cards)
+		{
+			panel.add(createCardLabel(style.getImagePath(c)));
+		}
+		
+		panel.revalidate();
+		panel.repaint();
+	}
+	
 	private JPanel createControlsPanel()
 	{
 		JPanel controlsPanel = new JPanel();
@@ -174,9 +204,6 @@ public class GamePanel extends JPanel
 		dealerHandPanel.setBackground(new Color(0, 180, 0));
 		dealerHandPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 12));
 
-		dealerHandPanel.add(createCardLabel("/cards/white/hearts_ace.png"));
-		dealerHandPanel.add(createCardLabel("/cards/white/clubs_jack.png"));
-
 		dealerPanel.add(dealerHandPanel, BorderLayout.CENTER);
 		
 		return dealerPanel;
@@ -187,7 +214,7 @@ public class GamePanel extends JPanel
 		ImageIcon cardIcon = new ImageIcon(getClass().getResource(imagePath));
 		Image scaledImg = cardIcon.getImage().getScaledInstance(-1, 180, Image.SCALE_SMOOTH);
 		JLabel cardLbl = new JLabel(new ImageIcon(scaledImg));
-		return new JLabel(new ImageIcon(scaledImg));
+		return cardLbl;
 	}
 	
 	private JPanel createStatusPanel()
@@ -227,7 +254,7 @@ public class GamePanel extends JPanel
 		playerPanel.setBackground(new Color(124, 252, 0));
 		playerPanel.setLayout(new BorderLayout(0, 0));
 		
-		// >>> Player label (NORTH)
+		// >>> Player label (SOUTH)
 		JLabel playerLabel = new JLabel("Player - 18", SwingConstants.CENTER);
 		playerLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
 		playerPanel.add(playerLabel, BorderLayout.SOUTH);
@@ -236,11 +263,6 @@ public class GamePanel extends JPanel
 		playerHandPanel.setBackground(new Color(0, 180, 0));
 		playerHandPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 12));
 		
-		//playerHandPanel.add(createCardLabel("/cards/white/hearts_ace.png"));
-		playerHandPanel.add(createCardLabel("/cards/white/diamonds_3.png"));
-		playerHandPanel.add(createCardLabel("/cards/white/clubs_king.png"));
-		playerHandPanel.add(createCardLabel("/cards/white/spades_queen.png"));
-
 		playerPanel.add(playerHandPanel, BorderLayout.CENTER);
 		
 		return playerPanel;

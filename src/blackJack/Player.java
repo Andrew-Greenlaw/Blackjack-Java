@@ -55,5 +55,10 @@ public class Player extends Participant {
 		
 	}
 	
+	public CardStyle getActiveStyle()
+	{
+		return this.activeStyle;
+	}
+	
 	
 }
