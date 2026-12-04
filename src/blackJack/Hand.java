@@ -26,4 +26,8 @@ public int getValue() {
 	}
 	return value;
 }
+
+public List<Card> getCards() {
+	return cards;
+}
 }

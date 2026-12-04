@@ -41,4 +41,18 @@ public class Player extends Participant {
 	public boolean buy() {
 		return false; // TODO implement buy method from store using store item interface
 	}
+
+	public Wallet getWallet() {
+		return wallet;
+	}
+
+	public List<StoreItem> getInventory() {
+		return inventory;
+	}
+
+	public CardStyle getActiveStyle() {
+		return activeStyle;
+	}
+	
+	
 }
