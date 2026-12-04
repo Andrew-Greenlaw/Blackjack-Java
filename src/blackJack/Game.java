@@ -83,10 +83,8 @@ public class Game {
 	}
 	
 	public void playerStand() {
-		if(!roundActive)
-		{
+		if(!roundActive)return;
 			dealerTurn();
-		}
 		
 		
 	}
