@@ -1,6 +1,6 @@
 package blackJack;
 
 public enum Suit {
-	HEARTS, DIOMONDS, CLUBS, SPADES
+	HEARTS, DIAMONDS, CLUBS, SPADES
 
 }
