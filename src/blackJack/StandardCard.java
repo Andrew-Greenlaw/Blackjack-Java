@@ -22,4 +22,10 @@ public class StandardCard extends Card {
 		return this.rank.getValue();
 	}
 
+	@Override
+	public String getImageName() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

@@ -19,4 +19,10 @@ public class MultiplierCard extends CustomCard {
 		return 0;
 	}
 
+	@Override
+	public String getImageName() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }
