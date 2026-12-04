@@ -8,6 +8,7 @@ public class Game {
 	private Dealer dealer;
 	private int currentBet;
 	private boolean roundActive;
+	private int activeMultiplier;
 
 //handle a bet
 //handle when we hit 21 or bust, a tie
@@ -68,6 +69,10 @@ public class Game {
 		dealTo(player);
 		dealTo(dealer);
 		
+		if(isNaturalBlackjack())
+		{
+			playerStand();
+		}
 		roundActive = true;
 		return true;
 	}
