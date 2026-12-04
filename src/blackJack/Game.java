@@ -77,7 +77,7 @@ public class Game {
 		dealTo(player);
 		if(isBust(player))
 		{
-			settleBets();
+			endRound();
 		}
 		
 	}
@@ -98,10 +98,10 @@ public class Game {
 			dealTo(dealer);
 			if(isBust(dealer))
 			{
-				settleBets();
+				endRound();
 			}
 		}
-		settleBets();
+		endRound();
 		
 	}
 	

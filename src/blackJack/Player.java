@@ -42,6 +42,14 @@ public class Player extends Participant {
 		return false; // TODO implement buy method from store using store item interface
 	}
 
+	public Wallet getWallet() {
+		return wallet;
+	}
+
+	public List<StoreItem> getInventory() {
+		return inventory;
+	}
+
 	public void setActiveStyle(CardStyle cardStyle) {
 		activeStyle = cardStyle;
 		
