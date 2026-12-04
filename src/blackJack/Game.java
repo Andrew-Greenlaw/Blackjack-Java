@@ -5,8 +5,8 @@ public class Game {
 	private Deck deck;
 	private Dealer dealer;
 	private int currentBet;
+	private boolean roundActive;
 
-//plan out a round, this includes the onDraw method for cards
 //handle a bet
 //handle when we hit 21 or bust, a tie
 //add the store last
@@ -65,14 +65,19 @@ public class Game {
 		dealTo(dealer);
 		dealTo(player);
 		dealTo(dealer);
+		
+		roundActive = true;
 		return true;
 	}
 	
 	public void playerHit() {
+		if(!roundActive) return;
 		
 	}
 	
 	public void playerStand() {
+		if(!roundActive) return;
+		
 		
 	}
 	
@@ -82,6 +87,7 @@ public class Game {
 	
 	public void endRound() {
 		settleBets();
+		roundActive = false;
 	}
 	
 	
