@@ -48,7 +48,12 @@ public class Game {
 	public int getCurrentBet() {
 		return currentBet;
 	}
-
+	
+	/**
+	 * 
+	 * @param bet
+	 * @return boolean
+	 */
 	public boolean playRound(int bet) {
 
 		if (!player.placeBet(bet)) {
