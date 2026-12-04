@@ -69,8 +69,11 @@ public class Game {
 		dealTo(dealer);
 		dealTo(player);
 		dealTo(dealer);
-
+		
 		roundActive = true;
+		if (isNaturalBlackjack()) {
+			playerStand();
+		}
 		return true;
 	}
 
@@ -92,7 +95,7 @@ public class Game {
 
 	}
 
-	public void dealerTurn() {
+	private void dealerTurn() {
 
 		while (dealer.getHand().getValue() < 17) {
 			dealTo(dealer);
@@ -104,19 +107,19 @@ public class Game {
 
 	}
 
-	public void endRound() {
+	private void endRound() {
 		settleBets();
 		roundActive = false;
 	}
 
-	public void dealTo(Participant p) {
+	private void dealTo(Participant p) {
 		Card card = deck.draw();
 		p.hit(card);
 		card.onDraw(this);
 
 	}
 
-	public void settleBets() {
+	private void settleBets() {
 
 		if(isBust(player) || (player.getHand().getValue() < dealer.getHand().getValue() && !isBust(dealer)))
 		{
@@ -146,7 +149,7 @@ public class Game {
 	}
 
 	public boolean isBlackjack() {
-		if ((player.getHand().getValue() == 21) && !isNaturalBlackjack()) {
+		if ((player.getHand().getValue() == 21)) {
 			return true;
 		} else
 			return false;
