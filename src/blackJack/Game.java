@@ -117,16 +117,32 @@ public class Game {
 	}
 
 	public void settleBets() {
-		if (isTie()) {
-			player.getWallet().deposit(currentBet);
-		} else if (isBlackjack()) {
-			player.getWallet().deposit(currentBet * 3);
-		} else if (isNaturalBlackjack()) {
+
+		if(isBust(player) || (player.getHand().getValue() < dealer.getHand().getValue() && !isBust(dealer)))
+		{
+			return;
+		}
+		else payout();
+
+	}
+
+	private void payout() {
+		if(isNaturalBlackjack())
+		{
 			player.getWallet().deposit(currentBet * 4);
-		} else if (player.getHand().getValue() > dealer.getHand().getValue()) {
+		}
+		else if(isBlackjack())
+		{
+			player.getWallet().deposit(currentBet * 3);
+		}
+		else if((player.getHand().getValue() > dealer.getHand().getValue()) || isBust(dealer))
+		{
 			player.getWallet().deposit(currentBet * 2);
 		}
-
+		else if(isTie())
+		{
+			player.getWallet().deposit(currentBet);
+		}
 	}
 
 	public boolean isBlackjack() {
