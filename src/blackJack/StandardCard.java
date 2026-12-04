@@ -22,4 +22,20 @@ public class StandardCard extends Card {
 		return this.rank.getValue();
 	}
 
+	/**
+	 * @return the rank
+	 */
+	public Rank getRank()
+	{
+		return rank;
+	}
+
+	/**
+	 * @return the suit
+	 */
+	public Suit getSuit()
+	{
+		return suit;
+	}
+	
 }
