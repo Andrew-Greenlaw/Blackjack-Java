@@ -9,7 +9,7 @@ private int balance;
  */
 public Wallet(int balance) {
 	super();
-	this.balance = 0;
+	this.balance = balance;
 }
 
 public void deposit(int amt) {

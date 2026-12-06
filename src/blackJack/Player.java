@@ -20,8 +20,7 @@ public class Player extends Participant {
 		super("Player");
 		this.wallet = new Wallet(10000);
 		this.inventory = new ArrayList<>();
-		this.activeStyle = new CardStyle("default", 0, "default.img");
-		;
+		this.activeStyle = new CardStyle("White Deck", 0, "white");
 	}
 
 	/**

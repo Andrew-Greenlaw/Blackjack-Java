@@ -31,6 +31,8 @@ public class GamePanel extends JPanel
 {
 	private static final long serialVersionUID = 1L;
 	
+	private final Game game;
+	
 	private BlackjackGui gui;
 	
 	private JLabel currBetLbl;
@@ -56,6 +58,7 @@ public class GamePanel extends JPanel
 	 */
 	public GamePanel(BlackjackGui gui)
 	{
+		this.game = gui.getGame();
 		this.gui = gui;
 		setBackground(new Color(255, 255, 255));
 		setLayout(new BorderLayout(0, 0));
@@ -75,7 +78,6 @@ public class GamePanel extends JPanel
 
 	private void updateHands()
 	{
-		Game game = gui.getGame();
 		CardStyle style = game.getPlayer().getActiveStyle();
 		List<Card> dCards = game.getPlayer().getHand().getCards();
 		List<Card> plCards = game.getDealer().getHand().getCards();
@@ -97,6 +99,14 @@ public class GamePanel extends JPanel
 		panel.repaint();
 	}
 	
+	private JLabel createCardLabel(String imagePath)
+	{
+		ImageIcon cardIcon = new ImageIcon(getClass().getResource(imagePath));
+		Image scaledImg = cardIcon.getImage().getScaledInstance(-1, 180, Image.SCALE_SMOOTH);
+		JLabel cardLbl = new JLabel(new ImageIcon(scaledImg));
+		return cardLbl;
+	}
+	
 	private JPanel createControlsPanel()
 	{
 		JPanel controlsPanel = new JPanel();
@@ -104,6 +114,7 @@ public class GamePanel extends JPanel
 		controlsPanel.setPreferredSize(new Dimension(0, 70));
 		controlsPanel.setBackground(Color.DARK_GRAY);
 		
+		// >> Bet input panel
 		JPanel betInputPanel = new JPanel();
 		betInputPanel.setOpaque(false);
 		controlsPanel.add(betInputPanel);
@@ -129,6 +140,12 @@ public class GamePanel extends JPanel
 		
 		
 		dealBtn = new JButton("Deal");
+		dealBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (game.playRound(25))
+					updateHands();
+			}
+		});
 		dealBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		dealBtn.setPreferredSize(new Dimension(100, 40));
 		//Use in logic for disabling during a round: dealBtn.setEnabled(false);
@@ -196,10 +213,12 @@ public class GamePanel extends JPanel
 		dealerPanel.setBackground(new Color(124, 252, 0));
 		dealerPanel.setLayout(new BorderLayout(0, 0));
 		
+		// >>> Dealer label (NORTH)
 		dealerLabel = new JLabel("Dealer: Fred", SwingConstants.CENTER);
 		dealerLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
 		dealerPanel.add(dealerLabel, BorderLayout.NORTH);
 		
+		// >>> Dealer hand panel (CENTER)
 		dealerHandPanel = new JPanel();
 		dealerHandPanel.setBackground(new Color(0, 180, 0));
 		dealerHandPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 12));
@@ -207,14 +226,6 @@ public class GamePanel extends JPanel
 		dealerPanel.add(dealerHandPanel, BorderLayout.CENTER);
 		
 		return dealerPanel;
-	}
-
-	private JLabel createCardLabel(String imagePath)
-	{
-		ImageIcon cardIcon = new ImageIcon(getClass().getResource(imagePath));
-		Image scaledImg = cardIcon.getImage().getScaledInstance(-1, 180, Image.SCALE_SMOOTH);
-		JLabel cardLbl = new JLabel(new ImageIcon(scaledImg));
-		return cardLbl;
 	}
 	
 	private JPanel createStatusPanel()
@@ -224,21 +235,25 @@ public class GamePanel extends JPanel
 		statusPanel.setPreferredSize(new Dimension(0, 60));
 		statusPanel.setBackground(new Color(0, 100, 0));
 		
+		// >>> Bet display panel (TOP)
 		JPanel betDisplayPanel = new JPanel();
 		betDisplayPanel.setOpaque(false);
 		statusPanel.add(betDisplayPanel);
 		
+		// >>>> Current bet label (LEFT)
 		currBetLbl = new JLabel("Current Bet: $25");
 		currBetLbl.setForeground(Color.WHITE);
 		currBetLbl.setFont(new Font("Tahoma", Font.BOLD, 19));
 		betDisplayPanel.add(currBetLbl);
 		
+		// >>>> Bet multiplier label (RIGHT)
 		betMultLbl = new JLabel(" x2");
 		betMultLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
 		betMultLbl.setForeground(Color.YELLOW);
 		//Use in logic for when a multiplier card is pulled: betMultLbl.setVisible(true);
 		betDisplayPanel.add(betMultLbl);
 		
+		// >>> Match result label (BOTTOM)
 		matchRsltLbl = new JLabel("Round Won! Natural Blackjack. Payout: 2.5x bet.");
 		matchRsltLbl.setForeground(Color.WHITE);
 		matchRsltLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
@@ -259,6 +274,7 @@ public class GamePanel extends JPanel
 		playerLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
 		playerPanel.add(playerLabel, BorderLayout.SOUTH);
 		
+		// >>> Player hand panel (CENTER)
 		playerHandPanel = new JPanel();
 		playerHandPanel.setBackground(new Color(0, 180, 0));
 		playerHandPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 12));
