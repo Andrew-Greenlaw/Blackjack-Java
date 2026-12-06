@@ -15,6 +15,8 @@ import javax.swing.SwingConstants;
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.FlowLayout;
 import java.awt.Font;
 import javax.swing.border.EmptyBorder;
@@ -37,7 +39,7 @@ public class GamePanel extends JPanel
 	
 	private JLabel currBetLbl;
 	private JLabel betMultLbl;
-	private JLabel matchRsltLbl;
+	private JLabel roundRsltLbl;
 
 	private JTextField betTxtField;
 	private JButton chngBetBtn;
@@ -51,7 +53,12 @@ public class GamePanel extends JPanel
 
 	private JPanel dealerHandPanel;
 	private JPanel playerHandPanel;
+
+	private JButton storeBtn;
+
+	private JLabel playerLabel;
 	
+	private int selectedBet = 25;
 	
 	/**
 	 * Create the panel.
@@ -74,25 +81,33 @@ public class GamePanel extends JPanel
 		// > Controls (SOUTH)
 		JPanel controlsPanel = createControlsPanel();
 		add(controlsPanel, BorderLayout.SOUTH);
+		
+		updateBalance();
+		updateControls();
+		updateHandValues();
+		updateRoundResult();
 	}
 
 	private void updateHands()
 	{
 		CardStyle style = game.getPlayer().getActiveStyle();
-		List<Card> dCards = game.getPlayer().getHand().getCards();
-		List<Card> plCards = game.getDealer().getHand().getCards();
+		List<Card> dCards = game.getDealer().getHand().getCards();
+		List<Card> plCards = game.getPlayer().getHand().getCards();
 		
-		renderHand(dealerHandPanel, dCards, style);
-		renderHand(playerHandPanel, plCards, style);
+		renderHand(dealerHandPanel, dCards, style, game.isRoundActive());
+		renderHand(playerHandPanel, plCards, style, false);
 	}
 	
-	private void renderHand(JPanel panel, List<Card> cards, CardStyle style)
+	private void renderHand(JPanel panel, List<Card> cards, CardStyle style, boolean hideSecondCard)
 	{
 		panel.removeAll();
 		
-		for (Card c : cards)
+		for (int i = 0; i < cards.size(); i++)
 		{
-			panel.add(createCardLabel(style.getImagePath(c)));
+			if (hideSecondCard && i == 1)
+				panel.add(createCardLabel(style.getBackImagePath()));
+			else
+				panel.add(createCardLabel(style.getImagePath(cards.get(i))));
 		}
 		
 		panel.revalidate();
@@ -105,6 +120,58 @@ public class GamePanel extends JPanel
 		Image scaledImg = cardIcon.getImage().getScaledInstance(-1, 180, Image.SCALE_SMOOTH);
 		JLabel cardLbl = new JLabel(new ImageIcon(scaledImg));
 		return cardLbl;
+	}
+	
+	private void updateHandValues()
+	{
+		boolean playerEmpty = game.getPlayer().getHand().getCards().isEmpty();
+		boolean dealerEmpty = game.getDealer().getHand().getCards().isEmpty();
+		
+		if (playerEmpty)
+		{
+			playerLabel.setText("Player");
+		}
+		else
+		{
+			playerLabel.setText("Player - " + game.getPlayer().handValue());
+		}
+		
+		if (dealerEmpty)
+		{
+			dealerLabel.setText("Dealer");
+		}
+		else if (game.isRoundActive())
+		{
+			Card visibleCard = game.getDealer().getHand().getCards().get(0);
+			dealerLabel.setText("Dealer - " + visibleCard.getValue());
+		}
+		else
+		{
+			dealerLabel.setText("Dealer - " + game.getDealer().handValue());
+		}
+	}
+	
+	private void updateBalance()
+	{
+		int balance = game.getPlayer().getWallet().getBalance();
+		balanceLbl.setText("Balance: $" + balance);
+	}
+	
+	private void updateControls()
+	{
+		boolean active = game.isRoundActive();
+		
+		dealBtn.setEnabled(!active);
+		hitBtn.setEnabled(active);
+		standBtn.setEnabled(active);
+		chngBetBtn.setEnabled(!active);
+		betTxtField.setEnabled(!active);
+		storeBtn.setEnabled(!active);
+	}
+	
+	private void updateRoundResult()
+	{
+		roundRsltLbl.setText(game.getRoundResult());
 	}
 	
 	private JPanel createControlsPanel()
@@ -129,34 +196,81 @@ public class GamePanel extends JPanel
 		betTxtField.setText("25");
 		betTxtField.setPreferredSize(new Dimension(0, 28));
 		betTxtField.setColumns(10);
-		// Use in logic for disabling during a round: betTxtField.setEnabled(false);
 		betInputPanel.add(betTxtField);
 		
 		chngBetBtn = new JButton("Change Bet");
+		chngBetBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try
+				{
+					int bet = Integer.parseInt(betTxtField.getText().trim());
+					
+					if (bet > 0 && (game.getPlayer().getWallet().canAfford(bet)))
+					{
+						selectedBet = bet;
+						currBetLbl.setText("Current Bet: $" + selectedBet);
+					}
+					else
+					{
+						JOptionPane.showMessageDialog(GamePanel.this, "Bet must be positive and within your balance.");
+					}
+				}
+				catch (NumberFormatException ex)
+				{
+					JOptionPane.showMessageDialog(GamePanel.this, "Please enter a valid whole number.");
+				}
+			}
+		});
 		chngBetBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		chngBetBtn.setPreferredSize(new Dimension(130, 40));
-		//Use in logic for disabling during a round: chngBetBtn.setEnabled(false);
 		betInputPanel.add(chngBetBtn);
 		
 		
 		dealBtn = new JButton("Deal");
 		dealBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (game.playRound(25))
-					updateHands();
+				if (!game.playRound(selectedBet))
+				{
+					JOptionPane.showMessageDialog(GamePanel.this, "Insufficient balance. Please select a lower bet.");
+					return;
+				}
+				updateHands();
+				updateBalance();
+				updateControls();
+				updateHandValues();
+				updateRoundResult();
 			}
 		});
 		dealBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		dealBtn.setPreferredSize(new Dimension(100, 40));
-		//Use in logic for disabling during a round: dealBtn.setEnabled(false);
 		controlsPanel.add(dealBtn);
 		
 		hitBtn = new JButton("Hit");
+		hitBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				game.playerHit();
+				updateHands();
+				updateBalance();
+				updateControls();
+				updateHandValues();
+				updateRoundResult();
+			}
+		});
 		hitBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		hitBtn.setPreferredSize(new Dimension(100, 40));
 		controlsPanel.add(hitBtn);
 		
 		standBtn = new JButton("Stand");
+		standBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				game.playerStand();
+				updateHands();
+				updateBalance();
+				updateControls();
+				updateHandValues();
+				updateRoundResult();
+			}
+		});
 		standBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		standBtn.setPreferredSize(new Dimension(100, 40));
 		controlsPanel.add(standBtn);
@@ -254,11 +368,11 @@ public class GamePanel extends JPanel
 		betDisplayPanel.add(betMultLbl);
 		
 		// >>> Match result label (BOTTOM)
-		matchRsltLbl = new JLabel("Round Won! Natural Blackjack. Payout: 2.5x bet.");
-		matchRsltLbl.setForeground(Color.WHITE);
-		matchRsltLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
-		matchRsltLbl.setHorizontalAlignment(SwingConstants.CENTER);
-		statusPanel.add(matchRsltLbl);
+		roundRsltLbl = new JLabel();
+		roundRsltLbl.setForeground(Color.WHITE);
+		roundRsltLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
+		roundRsltLbl.setHorizontalAlignment(SwingConstants.CENTER);
+		statusPanel.add(roundRsltLbl);
 		
 		return statusPanel;
 	}
@@ -269,8 +383,7 @@ public class GamePanel extends JPanel
 		playerPanel.setBackground(new Color(124, 252, 0));
 		playerPanel.setLayout(new BorderLayout(0, 0));
 		
-		// >>> Player label (SOUTH)
-		JLabel playerLabel = new JLabel("Player - 18", SwingConstants.CENTER);
+		playerLabel = new JLabel("Player - 18", SwingConstants.CENTER);
 		playerLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
 		playerPanel.add(playerLabel, BorderLayout.SOUTH);
 		
@@ -292,7 +405,7 @@ public class GamePanel extends JPanel
 		headerPanel.setBackground(Color.DARK_GRAY);
 		headerPanel.setLayout(new BorderLayout(0, 0));
 		
-		JButton storeBtn = new JButton("STORE");
+		storeBtn = new JButton("STORE");
 		storeBtn.setFont(new Font("Tahoma", Font.BOLD, 14));
 		storeBtn.setHorizontalAlignment(SwingConstants.RIGHT);
 		storeBtn.setBackground(new Color(255, 255, 255));

@@ -1,7 +1,5 @@
 package blackJack;
 
-import java.util.ArrayList;
-
 public class Game {
 	private Player player;
 	private Deck deck;
@@ -9,6 +7,7 @@ public class Game {
 	private int currentBet;
 	private boolean roundActive;
 	private int activeMultiplier;
+	private String roundResult = "";
 
 //add the store last
 
@@ -49,7 +48,17 @@ public class Game {
 	public int getCurrentBet() {
 		return currentBet;
 	}
-
+	
+	public boolean isRoundActive()
+	{
+		return roundActive;
+	}
+	
+	public String getRoundResult()
+	{
+		return roundResult;
+	}
+	
 	/**
 	 * initial game setup and check for natural blackjack
 	 * @param bet
@@ -57,25 +66,28 @@ public class Game {
 	 */
 	public boolean playRound(int bet) {
 
-		if (roundActive || !player.placeBet(bet)) {
+		if (roundActive || bet <= 0 || !player.placeBet(bet)) {
 			return false;
 		}
+		
 		currentBet = bet;
+		roundResult = "";
 		player.getHand().clear();
 		dealer.getHand().clear();
-
+		
+		deck = new Deck();
+		deck.applyStyle(player.getActiveStyle());
+		
 		dealTo(player);
 		dealTo(dealer);
 		dealTo(player);
 		dealTo(dealer);
 		
-		if(isNaturalBlackjack())
-		{
-			playerStand();
-		}
 		roundActive = true;
-		if (isNaturalBlackjack()) {
-			playerStand();
+		
+		if (isNaturalBlackjack(player) || isNaturalBlackjack(dealer)) 
+		{
+			endRound();
 		}
 		return true;
 	}
@@ -96,9 +108,12 @@ public class Game {
 	/**
 	 * passes the turn to the dealer
 	 */
-	public void playerStand() {
-		if(!roundActive)return;
-			dealerTurn();	
+	public void playerStand() 
+	{
+		if(!roundActive)
+			return;
+		
+		dealerTurn();	
 	}
 	
 	/**
@@ -106,12 +121,9 @@ public class Game {
 	 */
 	public void dealerTurn() {
 		
-		while(dealer.getHand().getValue() <= 17)
+		while(dealer.getHand().getValue() < 17)
 		{
 			dealTo(dealer);
-			if (isBust(dealer)) {
-				endRound();
-			}
 		}
 		endRound();
 
@@ -121,6 +133,9 @@ public class Game {
 	 * ends the round
 	 */
 	public void endRound() {
+		if (!roundActive)
+			return;
+		
 		settleBets();
 		roundActive = false;
 	}
@@ -140,33 +155,56 @@ public class Game {
 	 * checks if the player has won or not and calls payout if they have
 	 */
 	public void settleBets() {
-		if(isBust(player) || (player.getHand().getValue() < dealer.getHand().getValue() && !isBust(dealer)))
+		if (isBust(player))
 		{
+			roundResult = "Round Lost! You Busted.";
 			return;
 		}
-		else payout();
-
+		else if (isNaturalBlackjack(player) && isNaturalBlackjack(dealer))
+		{
+			roundResult = "Push! You both have natural Blackkjack.";
+			player.getWallet().deposit(currentBet);
+		}
+		else if (isNaturalBlackjack(dealer))
+		{
+			roundResult = "Round Lost! Dealer has natural Blackjack.";
+			return;
+		}
+		else if (isNaturalBlackjack(player) || isBust(dealer))
+		{
+			payout();
+		}
+		else if(isTie())
+		{
+			roundResult = "Push! Your bet was returned.";
+			player.getWallet().deposit(currentBet);
+		}
+		else if (player.getHand().getValue() > dealer.getHand().getValue())
+		{
+			payout();
+		}
+		else
+			roundResult = "Round Lost! Dealer outscored you.";
 	}
 	
 	/**
 	 * checks how the player has won and deposits into their wallet a multiple of the current bet
 	 */
 	private void payout() {
-		if(isNaturalBlackjack())
+		if(isNaturalBlackjack(player))
 		{
+			roundResult = "Round Won! Natural Blackjack. Winnings 4x bet.";
 			player.getWallet().deposit(currentBet * 4);
 		}
-		else if(isBlackjack())
+		else if(isBlackjack(player))
 		{
+			roundResult = "Round Won! Blackjack. Winnings 3x bet.";
 			player.getWallet().deposit(currentBet * 3);
 		}
-		else if((player.getHand().getValue() > dealer.getHand().getValue()) || isBust(dealer))
+		else
 		{
+			roundResult = "Round Won! Winnings 2x bet.";
 			player.getWallet().deposit(currentBet * 2);
-		}
-		else if(isTie())
-		{
-			player.getWallet().deposit(currentBet);
 		}
 	}
 	
@@ -174,8 +212,8 @@ public class Game {
 	 * checks if the player has a blackjack
 	 * @return true or false
 	 */
-	public boolean isBlackjack() {
-		if ((player.getHand().getValue() == 21)) {
+	public boolean isBlackjack(Participant p) {
+		if ((p.getHand().getValue() == 21)) {
 			return true;
 		} else
 			return false;
@@ -191,7 +229,8 @@ public class Game {
 		if(p.getHand().getValue() > 21)
 		{
 			return true;
-		} else
+		}
+		else
 			return false;
 	}
 	/**
@@ -211,12 +250,13 @@ public class Game {
 	 * checks if the player has a natural blackjack
 	 * @return true if yes false if no
 	 */
-	public boolean isNaturalBlackjack()
+	public boolean isNaturalBlackjack(Participant p)
 	{
-		ArrayList<Card> length = new ArrayList<>(player.getHand().getCards());
-		if ((length.size() == 2) && isBlackjack()) {
+		if ((p.getHand().getCards().size() == 2) && isBlackjack(p)) 
+		{
 			return true;
-		} else
+		}
+		else
 			return false;
 	}
 }

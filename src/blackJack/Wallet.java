@@ -12,6 +12,11 @@ public Wallet(int balance) {
 	this.balance = balance;
 }
 
+public int getBalance()
+{
+	return this.balance;
+}
+
 public void deposit(int amt) {
 	this.balance += amt;
 }
@@ -28,12 +33,8 @@ public boolean withdraw(int amt) {
 }
 
 //implement check if you can afford the amount given return true when done
-public boolean canAfford(int amt) {
-
-	if(this.balance >= amt)
-	{
-		return true;
-	}
-	else return false;
+public boolean canAfford(int amt)
+{
+	return amt >= 0 && this.balance >= amt;
 }
 }

@@ -7,6 +7,7 @@ public class Player extends Participant {
 	private Wallet wallet;
 	private List<StoreItem> inventory;
 	private CardStyle activeStyle;
+	private boolean multiplierPurchased;
 
 	/**
 	 * Initializes a new Player with the following fields
