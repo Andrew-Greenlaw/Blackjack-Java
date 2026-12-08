@@ -60,8 +60,8 @@ public class StorePanel extends JPanel
 	{
 		Player player = game.getPlayer();
 		
-		updateItemButton(blackDeck, blkDeckPurchaseBtn, player.getActiveStyle() == blackDeck);
-		updateItemButton(whiteDeck, whtDeckPurchaseBtn, player.getActiveStyle() == whiteDeck);
+		updateItemButton(blackDeck, blkDeckPurchaseBtn, player.getActiveStyle().getFolder().equals(blackDeck.getFolder()));
+		updateItemButton(whiteDeck, whtDeckPurchaseBtn, player.getActiveStyle().getFolder().equals(whiteDeck.getFolder()));
 	}
 	
 	private void updateItemButton(StoreItem item, JButton btn, boolean equipped)
@@ -70,12 +70,14 @@ public class StorePanel extends JPanel
 		{
 			btn.setText("Equipped");
 			btn.setEnabled(false);
-			btn.setBackground(new Color(60, 179, 113));
+			
+			btn.setForeground(Color.BLACK);
 		}
 		else if (game.getPlayer().ownsItem(item) || item.getPrice() == 0)
 		{
 			btn.setText("Equip");
 			btn.setEnabled(true);
+			btn.setForeground(Color.BLACK);
 		}
 		else
 		{
@@ -266,7 +268,7 @@ public class StorePanel extends JPanel
 		grnTableItemPnl.add(Box.createVerticalStrut(10));
 		
 		JButton purchaseBtn = new JButton("Equipped");
-		purchaseBtn.setBackground(new Color(60, 179, 113));
+		//purchaseBtn.setBackground(new Color(60, 179, 113));
 		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
 		grnTableItemPnl.add(purchaseBtn);
@@ -360,7 +362,7 @@ public class StorePanel extends JPanel
 				refresh();
 			}
 		});
-		whtDeckPurchaseBtn.setBackground(new Color(60, 179, 113));
+		//whtDeckPurchaseBtn.setBackground(new Color(60, 179, 113));
 		whtDeckPurchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		whtDeckPurchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
 		whtDeckItemPnl.add(whtDeckPurchaseBtn);

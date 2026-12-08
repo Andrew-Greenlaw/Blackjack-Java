@@ -4,6 +4,7 @@ import java.awt.CardLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
@@ -60,6 +61,8 @@ public class BlackjackGui extends JFrame
 		cardLayout = new CardLayout();
 		contentPane.setLayout(cardLayout);
 		
+		String name = JOptionPane.showInputDialog( this, "Enter your name:");
+		Player.writeName(name);
 		game = new Game(new Player());
 		
 		gamePanel = new GamePanel(this);
@@ -67,6 +70,11 @@ public class BlackjackGui extends JFrame
 		
 		contentPane.add(gamePanel, "GAME");
 		contentPane.add(storePanel, "STORE");
+		
+		
+		
+		
+		
 	}
 	
 	public Game getGame()
