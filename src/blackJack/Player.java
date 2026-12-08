@@ -1,13 +1,18 @@
 package blackJack;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Player extends Participant {
 	private Wallet wallet;
 	private List<StoreItem> inventory;
 	private CardStyle activeStyle;
 	private boolean multiplierPurchased;
+	private String name;
+	final static File NAME_FILE = new File("resources\\player name.txt");
 
 	/**
 	 * Initializes a new Player with the following fields
@@ -18,7 +23,7 @@ public class Player extends Participant {
 	 */
 
 	public Player() {
-		super("Player");
+		super(readFile());
 		this.wallet = new Wallet(10000);
 		this.inventory = new ArrayList<>();
 		this.activeStyle = new CardStyle("White Deck", 0, "white");
@@ -58,6 +63,23 @@ public class Player extends Participant {
 	public CardStyle getActiveStyle()
 	{
 		return this.activeStyle;
+	}
+	
+	public static String readFile()
+	{
+		String name;
+		try(Scanner file = new Scanner(NAME_FILE))
+		{
+			if(file.hasNextLine())
+			{
+				name = file.nextLine();
+			}
+			else return "Player";
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+			return "Player";
+		}
+		return name;
 	}
 	
 	
