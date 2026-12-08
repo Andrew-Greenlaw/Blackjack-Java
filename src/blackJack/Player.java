@@ -2,6 +2,7 @@ package blackJack;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -90,6 +91,16 @@ public class Player extends Participant {
 			return "Player";
 		}
 		return name;
+	}
+	
+	public static void writeName(String name)
+	{
+		try(PrintWriter writer = new PrintWriter(NAME_FILE))
+		{
+			writer.write(name);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	
