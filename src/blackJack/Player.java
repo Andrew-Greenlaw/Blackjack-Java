@@ -38,8 +38,18 @@ public class Player extends Participant {
 	 * 
 	 * @return true you can buy and false you can't buy
 	 */
-	public boolean buy() {
-		return false; // TODO implement buy method from store using store item interface
+	public boolean buy(StoreItem item) {
+		if (inventory.contains(item))
+			return true;
+		else if (!wallet.withdraw(item.getPrice()))
+		{
+			return false;
+		}
+		else
+		{
+			inventory.add(item);
+			return true;
+		}
 	}
 
 	public Wallet getWallet() {

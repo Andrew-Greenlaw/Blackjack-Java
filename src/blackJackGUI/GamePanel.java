@@ -87,6 +87,15 @@ public class GamePanel extends JPanel
 		updateHandValues();
 		updateRoundResult();
 	}
+	
+	public void refresh()
+	{
+		updateHands();
+		updateBalance();
+		updateControls();
+		updateHandValues();
+		updateRoundResult();
+	}
 
 	private void updateHands()
 	{

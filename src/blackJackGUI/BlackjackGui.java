@@ -76,6 +76,15 @@ public class BlackjackGui extends JFrame
 	
 	public void showScreen(String screenName)
 	{
+		if (screenName.equals("GAME"))
+		{
+			gamePanel.refresh();
+		}
+		else if (screenName.equals("STORE"))
+		{
+			storePanel.refresh();
+		}
+		
 		cardLayout.show(contentPane, screenName);
 	}
 }

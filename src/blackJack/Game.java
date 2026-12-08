@@ -162,7 +162,7 @@ public class Game {
 		}
 		else if (isNaturalBlackjack(player) && isNaturalBlackjack(dealer))
 		{
-			roundResult = "Push! You both have natural Blackkjack.";
+			roundResult = "Push! You both have natural Blackjack.";
 			player.getWallet().deposit(currentBet);
 		}
 		else if (isNaturalBlackjack(dealer))

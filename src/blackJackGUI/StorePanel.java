@@ -9,8 +9,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+
+import blackJack.CardStyle;
+import blackJack.Game;
+
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import java.awt.Component;
@@ -20,12 +25,19 @@ public class StorePanel extends JPanel
 {
 	private static final long serialVersionUID = 1L;
 	
+	private static Game game;
+	private final CardStyle whiteDeck = new CardStyle("White Deck", 0, "white");
+	private final CardStyle blackDeck = new CardStyle("Black Deck", 150, "black");
+	
 	private BlackjackGui gui;
+
+	private JLabel balanceLbl;
 	/**
 	 * Create the panel.
 	 */
 	public StorePanel(BlackjackGui gui)
 	{
+		this.game = gui.getGame();
 		this.gui = gui;
 		setLayout(new BorderLayout(0, 0));
 		
@@ -34,6 +46,19 @@ public class StorePanel extends JPanel
 		
 		JPanel itemsPanel = createItemsPanel();
 		add(itemsPanel, BorderLayout.CENTER);
+		
+		updateBalance();
+	}
+	
+	public void refresh()
+	{
+		updateBalance();
+	}
+	
+	private void updateBalance()
+	{
+		int balance = game.getPlayer().getWallet().getBalance();
+		balanceLbl.setText("Balance: $" + balance);
 	}
 	
 	private JPanel createItemsPanel()
@@ -244,6 +269,19 @@ public class StorePanel extends JPanel
 		blkDeckItemPnl.add(Box.createVerticalStrut(10));
 		
 		JButton purchaseBtn = new JButton("Purchase");
+		purchaseBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (game.getPlayer().buy(blackDeck))
+				{
+					blackDeck.apply(game.getPlayer(), game);
+					updateBalance();
+				}
+				else
+				{
+					JOptionPane.showMessageDialog(StorePanel.this, "Insufficient balance.");
+				}
+			}
+		});
 		purchaseBtn.setBackground(Color.LIGHT_GRAY);
 		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -282,6 +320,11 @@ public class StorePanel extends JPanel
 		whtDeckItemPnl.add(Box.createVerticalStrut(10));
 		
 		JButton purchaseBtn = new JButton("Equipped");
+		purchaseBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				whiteDeck.apply(game.getPlayer(), game);
+			}
+		});
 		purchaseBtn.setBackground(new Color(60, 179, 113));
 		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -300,7 +343,7 @@ public class StorePanel extends JPanel
 		headerPanel.setLayout(new BorderLayout(0, 0));
 		headerPanel.setPreferredSize(new Dimension(0, 60));
 		
-		JLabel balanceLbl = new JLabel("Balance: $0");
+		balanceLbl = new JLabel("Balance: $0");
 		balanceLbl.setFont(new Font("Tahoma", Font.BOLD, 16));
 		balanceLbl.setForeground(Color.WHITE);
 		headerPanel.add(balanceLbl, BorderLayout.WEST);
