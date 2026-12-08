@@ -138,11 +138,11 @@ public class GamePanel extends JPanel
 		
 		if (playerEmpty)
 		{
-			playerLabel.setText("Player");
+			playerLabel.setText(game.getPlayer().getName());
 		}
 		else
 		{
-			playerLabel.setText("Player - " + game.getPlayer().handValue());
+			playerLabel.setText(game.getPlayer().getName() + " - " + game.getPlayer().handValue());
 		}
 		
 		if (dealerEmpty)
