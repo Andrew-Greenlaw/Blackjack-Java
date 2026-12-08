@@ -15,6 +15,8 @@ import javax.swing.border.EmptyBorder;
 
 import blackJack.CardStyle;
 import blackJack.Game;
+import blackJack.Player;
+import blackJack.StoreItem;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -32,6 +34,10 @@ public class StorePanel extends JPanel
 	private BlackjackGui gui;
 
 	private JLabel balanceLbl;
+
+	private JButton blkDeckPurchaseBtn;
+
+	private JButton whtDeckPurchaseBtn;
 	/**
 	 * Create the panel.
 	 */
@@ -47,12 +53,41 @@ public class StorePanel extends JPanel
 		JPanel itemsPanel = createItemsPanel();
 		add(itemsPanel, BorderLayout.CENTER);
 		
-		updateBalance();
+		refresh();
+	}
+	
+	private void updateButtons()
+	{
+		Player player = game.getPlayer();
+		
+		updateItemButton(blackDeck, blkDeckPurchaseBtn, player.getActiveStyle() == blackDeck);
+		updateItemButton(whiteDeck, whtDeckPurchaseBtn, player.getActiveStyle() == whiteDeck);
+	}
+	
+	private void updateItemButton(StoreItem item, JButton btn, boolean equipped)
+	{
+		if (equipped)
+		{
+			btn.setText("Equipped");
+			btn.setEnabled(false);
+			btn.setBackground(new Color(60, 179, 113));
+		}
+		else if (game.getPlayer().ownsItem(item) || item.getPrice() == 0)
+		{
+			btn.setText("Equip");
+			btn.setEnabled(true);
+		}
+		else
+		{
+			btn.setText("Purchase");
+			btn.setEnabled(true);
+		}
 	}
 	
 	public void refresh()
 	{
 		updateBalance();
+		updateButtons();
 	}
 	
 	private void updateBalance()
@@ -268,13 +303,13 @@ public class StorePanel extends JPanel
 		blkDeckItemPnl.add(priceLbl);
 		blkDeckItemPnl.add(Box.createVerticalStrut(10));
 		
-		JButton purchaseBtn = new JButton("Purchase");
-		purchaseBtn.addActionListener(new ActionListener() {
+		blkDeckPurchaseBtn = new JButton("Purchase");
+		blkDeckPurchaseBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (game.getPlayer().buy(blackDeck))
 				{
 					blackDeck.apply(game.getPlayer(), game);
-					updateBalance();
+					refresh();
 				}
 				else
 				{
@@ -282,11 +317,11 @@ public class StorePanel extends JPanel
 				}
 			}
 		});
-		purchaseBtn.setBackground(Color.LIGHT_GRAY);
-		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
-		blkDeckItemPnl.add(purchaseBtn);
-		purchaseBtn.setMaximumSize(
+		blkDeckPurchaseBtn.setBackground(Color.LIGHT_GRAY);
+		blkDeckPurchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		blkDeckPurchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		blkDeckItemPnl.add(blkDeckPurchaseBtn);
+		blkDeckPurchaseBtn.setMaximumSize(
 			    new Dimension(Integer.MAX_VALUE, 40)
 			);
 		return blkDeckItemPnl;
@@ -319,17 +354,17 @@ public class StorePanel extends JPanel
 		whtDeckItemPnl.add(priceLbl);
 		whtDeckItemPnl.add(Box.createVerticalStrut(10));
 		
-		JButton purchaseBtn = new JButton("Equipped");
-		purchaseBtn.addActionListener(new ActionListener() {
+		whtDeckPurchaseBtn = new JButton("Equipped");
+		whtDeckPurchaseBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				whiteDeck.apply(game.getPlayer(), game);
+				refresh();
 			}
 		});
-		purchaseBtn.setBackground(new Color(60, 179, 113));
-		purchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		purchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
-		whtDeckItemPnl.add(purchaseBtn);
-		purchaseBtn.setMaximumSize(
+		whtDeckPurchaseBtn.setBackground(new Color(60, 179, 113));
+		whtDeckPurchaseBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		whtDeckPurchaseBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+		whtDeckItemPnl.add(whtDeckPurchaseBtn);
+		whtDeckPurchaseBtn.setMaximumSize(
 			    new Dimension(Integer.MAX_VALUE, 40)
 			);
 		return whtDeckItemPnl;
