@@ -12,7 +12,6 @@ public class Player extends Participant {
 	private List<StoreItem> inventory;
 	private CardStyle activeStyle;
 	private boolean multiplierPurchased;
-	private String name;
 	final static File NAME_FILE = new File("resources\\player name.txt");
 
 	/**
