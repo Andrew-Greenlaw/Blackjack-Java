@@ -57,6 +57,11 @@ public class Player extends Participant {
 		}
 	}
 
+	public boolean ownsItem(StoreItem item)
+	{
+		return inventory.contains(item);
+	}
+	
 	public Wallet getWallet() {
 		return wallet;
 	}
