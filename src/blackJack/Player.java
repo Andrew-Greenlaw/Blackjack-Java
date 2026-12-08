@@ -84,13 +84,13 @@ public class Player extends Participant {
 			if(file.hasNextLine())
 			{
 				name = file.nextLine();
+				return name;
 			}
 			else return "Player";
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 			return "Player";
 		}
-		return name;
 	}
 	
 	public static void writeName(String name)
